@@ -1,0 +1,325 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tilin Sabio | Tu futuro financiero empieza hoy</title>
+    
+    <!-- FUENTES DE GOOGLE -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- ESTILOS CSS -->
+    <style>
+        /* =========================================
+           1. VARIABLES Y RESET
+           ========================================= */
+        :root {
+            --primary-color: #2ECC71; 
+            --secondary-color: #2C3E50; 
+            --accent-color: #F1C40F; 
+            --bg-light: #F9FAFB;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--secondary-color);
+            background-color: var(--bg-light);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* =========================================
+           2. HEADER & NAVEGACIÓN
+           ========================================= */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(5px);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); }
+        .logo span { color: var(--secondary-color); }
+
+        nav ul { display: flex; gap: 2rem; }
+        nav a { font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: var(--primary-color); }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+        }
+
+        /* =========================================
+           3. HERO SECTION
+           ========================================= */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 5%;
+            background: linear-gradient(135deg, #e0f7fa 0%, #ffffff 100%);
+            margin-top: 60px;
+        }
+
+        .hero-content h1 { font-size: 3.5rem; margin-bottom: 1rem; line-height: 1.2; }
+        .hero-content p { font-size: 1.2rem; color: #666; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        /* =========================================
+           4. CARACTERÍSTICAS (GRID)
+           ========================================= */
+        .features { padding: 5rem 5%; background-color: var(--white); }
+        .section-title { text-align: center; margin-bottom: 3rem; font-size: 2.5rem; }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid #eee;
+        }
+        .card:hover { transform: translateY(-10px); }
+        .card-icon { font-size: 3rem; margin-bottom: 1rem; display: block; }
+
+        /* =========================================
+           5. SECCIÓN PODCAST (NUEVO)
+           Estilos específicos para el reproductor de video/audio
+           ========================================= */
+        .podcast-section {
+            padding: 5rem 5%;
+            background-color: #f0f4f8; /* Un gris azulado muy suave */
+            text-align: center;
+        }
+
+        .podcast-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 1rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Hacemos que el video sea responsivo */
+        video {
+            width: 100%;
+            border-radius: 15px;
+            outline: none;
+        }
+
+        .podcast-info {
+            margin-top: 1.5rem;
+            text-align: left;
+        }
+        
+        .podcast-info h3 { color: var(--primary-color); margin-bottom: 0.5rem; }
+
+        /* =========================================
+           6. CALCULADORA INTERACTIVA
+           ========================================= */
+        .calculator-section {
+            padding: 5rem 5%;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .calculator-section .section-title { color: var(--white); }
+
+        .calc-box {
+            background: var(--white);
+            color: var(--secondary-color);
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .input-group { margin-bottom: 1.5rem; text-align: left; }
+        .input-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+        .input-group input { width: 100%; padding: 0.8rem; border: 2px solid #ddd; border-radius: 8px; font-family: inherit; }
+
+        .result-display {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: #e8f8f5;
+            border-radius: 8px;
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: none;
+        }
+
+        /* =========================================
+           7. FOOTER
+           ========================================= */
+        footer { background-color: #1a252f; color: #bdc3c7; text-align: center; padding: 2rem; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            nav ul { display: none; }
+            header { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">Tilin<span>Sabio</span> </div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#beneficios">Beneficios</a></li>
+                <li><a href="#podcast">Podcast</a></li> <!-- Enlace nuevo -->
+                <li><a href="#calculadora">Calculadora</a></li>
+            </ul>
+        </nav>
+        <a href="#calculadora" class="btn">Empezar a Ahorrar</a>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Aprende a cuidar<br>tu dinero desde hoy</h1>
+            <p>Tilin Sabio es la plataforma educativa que transforma la forma en que los niños y jóvenes entienden el valor del ahorro y la inversión.</p>
+            <a href="#beneficios" class="btn">Descubre Más</a>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section id="beneficios" class="features">
+        <h2 class="section-title">¿Por qué Tilin Sabio?</h2>
+        <div class="grid-container">
+            <div class="card">
+                <span class="card-icon">🎮</span>
+                <h3>Gamificación</h3>
+                <p>Aprende jugando. Retos diarios para mejorar tus hábitos financieros.</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">📈</span>
+                <h3>Metas Claras</h3>
+                <p>Visualiza cuánto tiempo te falta para comprar esa bicicleta o consola.</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🛡️</span>
+                <h3>Seguridad</h3>
+                <p>Entorno seguro para niños, sin publicidad invasiva ni datos comprometidos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         SECCIÓN PODCAST (AQUÍ ESTÁ LO NUEVO)
+         ========================================= -->
+    <section id="podcast" class="podcast-section">
+        <h2 class="section-title">🎙️ Nuevo Episodio: "El poder del interés compuesto"</h2>
+        <p style="margin-bottom: 2rem; color: #666;">Escucha los consejos de nuestros expertos financieros.</p>
+        
+        <div class="podcast-container">
+            <!-- 
+               AQUÍ VA TU ARCHIVO MP4.
+               'controls' añade los botones de play/pause.
+               'preload="metadata"' carga solo la información inicial para no gastar datos.
+            -->
+            <video controls preload="metadata" poster="https://via.placeholder.com/800x450.png?text=Tilin+Sabio+Podcast">
+                <source src="mi.podcast.mp4" type="video/mp4">
+                Tu navegador no soporta la etiqueta de video.
+            </video>
+
+            <div class="podcast-info">
+                <h3>Episodio #01: Ahorrando para el futuro</h3>
+                <p>En este episodio hablamos sobre cómo empezar con poco dinero y ver grandes resultados a largo plazo.</p>
+            </div>
+        </div>
+    </section>
+    <!-- FIN SECCIÓN PODCAST -->
+
+    <!-- CALCULATOR SECTION -->
+    <section id="calculadora" class="calculator-section">
+        <h2 class="section-title">Calculadora de Metas</h2>
+        <p style="margin-bottom: 2rem;">Descubre cuánto debes ahorrar semanalmente.</p>
+        
+        <div class="calc-box">
+            <div class="input-group">
+                <label for="metaAmount">¿Cuánto cuesta tu meta? ($)</label>
+                <input type="number" id="metaAmount" placeholder="Ej: 1000">
+            </div>
+            
+            <div class="input-group">
+                <label for="weeks">¿En cuántas semanas quieres lograrlo?</label>
+                <input type="number" id="weeks" placeholder="Ej: 10">
+            </div>
+
+            <button class="btn" onclick="calcularAhorro()">Calcular Ahorro</button>
+            <div id="result" class="result-display"></div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2023 Tilin Sabio. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function calcularAhorro() {
+            const metaInput = document.getElementById('metaAmount');
+            const semanasInput = document.getElementById('weeks');
+            const resultDisplay = document.getElementById('result');
+
+            const meta = parseFloat(metaInput.value);
+            const semanas = parseFloat(semanasInput.value);
+
+            if (isNaN(meta) || isNaN(semanas) || semanas <= 0) {
+                resultDisplay.style.display = 'block';
+                resultDisplay.style.color = 'red';
+                resultDisplay.innerText = "Por favor, ingresa números válidos.";
+                return;
+            }
+
+            const ahorroSemanal = meta / semanas;
+
+            resultDisplay.style.display = 'block';
+            resultDisplay.style.color = 'var(--primary-color)';
+            resultDisplay.innerText = `Debes ahorrar: $${ahorroSemanal.toFixed(2)} por semana 🚀`;
+        }
+    </script>
+</body>
+</html>
